@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+    <h3>Editar Automóvil</h3>
+    <form action="/editar_automovil/{{ automovil[0] }}" method="POST">
+        <table>
+            <tr>
+                <td><label for="marca">Marca:</label></td>
+                <td><input type="text" id="marca" name="marca" value="{{ automovil[1] }}" required></td>
+            </tr>
+            <tr>
+                <td><label for="modelo">Modelo:</label></td>
+                <td><input type="text" id="modelo" name="modelo" value="{{ automovil[2] }}" required></td>
+            </tr>
+            <tr>
+                <td><label for="año">Año:</label></td>
+                <td><input type="number" id="año" name="año" value="{{ automovil[3] }}" required></td>
+            </tr>
+            <tr>
+                <td><label for="placa">Placa:</label></td>
+                <td><input type="text" id="placa" name="placa" value="{{ automovil[4] }}" required></td>
+            </tr>
+            <tr>
+                <td><label for="propietario">Propietario:</label></td>
+                <td>
+                    <select name="propietario" id="propietario" required>
+                        {% for p in propietarios %}
+                        <option value="{{ p[0] }}" {% if p[0] == automovil[5] %}selected{% endif %}>
+                            {{ p[1] }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" style="text-align:center;">
+                    <button type="submit">Actualizar</button>
+                </td>
+            </tr>
+        </table>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<header>
+    <div class="imagen-contenedor">
+        <img id="imagenZoom" src="{{ url_for('static', filename='imagenes/carros.jpg') }}" alt="Imagen principal">
+        <h1 class="titulo-sobre-imagen">AUTOMÓVILES S.A.S</h1>
+        <p class="titulo-debajo-imagen">Tu Mejor Aliado</p>
+    </div>
+</header>
+
+<h2>¡Bienvenido!</h2>
+<p>Gestiona tus vehículos, arreglos y más desde un solo lugar.</p>
+
+<footer>
+    <p>&copy; 2025 Autoservicio S.A.S</p>
+</footer>
+
+<script>
+    window.addEventListener('scroll', function() {
+        const img = document.getElementById('imagenZoom');
+        let scale = 1 + window.scrollY / 400;
+        if (scale > 1.5) scale = 1.5;
+        if (scale < 1) scale = 1;
+        img.style.transform = `scale(${scale})`;
+    });
+</script>
+
+{% endblock %}

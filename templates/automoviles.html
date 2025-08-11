@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+    <h2>Automóviles</h2>
+
+    <!-- Mensajes flash -->
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div style="color: red; margin-bottom: 10px;">
+          {% for message in messages %}
+            <p>{{ message }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Marca</th>
+                <th>Modelo</th>
+                <th>Año</th>
+                <th>Placa</th>
+                <th>Propietario</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for a in automoviles %}
+            <tr>
+                <td>{{ a[0] }}</td>
+                <td>{{ a[1] }}</td>
+                <td>{{ a[2] }}</td>
+                <td>{{ a[3] }}</td>
+                <td>{{ a[4] }}</td>
+                <td>{{ a[5] }}</td>
+                <td>
+                    <a href="/editar_automovil/{{ a[0] }}">Editar</a> |
+                    <a href="/eliminar_automovil/{{ a[0] }}" onclick="return confirm('¿Estás seguro de eliminar este automovil?')">Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h3>Agregar nuevo automóvil</h3>
+    <form action="/agregar_automovil" method="POST">
+        <table>
+            <tr>
+                <td><label for="marca">Marca:</label></td>
+                <td><input type="text" name="marca" id="marca" required></td>
+            </tr>
+            <tr>
+                <td><label for="modelo">Modelo:</label></td>
+                <td><input type="text" name="modelo" id="modelo" required></td>
+            </tr>
+            <tr>
+                <td><label for="año">Año:</label></td>
+                <td><input type="number" name="año" id="año" required></td>
+            </tr>
+            <tr>
+                <td><label for="placa">Placa:</label></td>
+                <td><input type="text" name="placa" id="placa" required></td>
+            </tr>
+            <tr>
+                <td><label for="propietario">PropietarioID:</label></td>
+                <td><input type="number" name="propietario" id="propietario" required></td>
+            </tr>
+            <tr>
+                <td colspan="2" style="text-align:center; padding-top:10px;">
+                    <button type="submit">Guardar</button>
+                </td>
+            </tr>
+        </table>
+    </form>
+</div>
+{% endblock %}

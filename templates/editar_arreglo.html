@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+    <h2>Editar Arreglo</h2>
+    <form action="/editar_arreglo/{{ arreglo[0] }}" method="POST">
+        <label>Automóvil:</label>
+        <select name="automovil" required>
+            {% for auto in automoviles %}
+            <option value="{{ auto[0] }}" {% if auto[0] == arreglo[1] %}selected{% endif %}>{{ auto[1] }}</option>
+            {% endfor %}
+        </select><br>
+
+        <label>Mecánico:</label>
+        <select name="mecanico" required>
+            {% for mec in mecanicos %}
+            <option value="{{ mec[0] }}" {% if mec[0] == arreglo[2] %}selected{% endif %}>{{ mec[1] }}</option>
+            {% endfor %}
+        </select><br>
+
+        <label>Fecha:</label>
+        <input type="date" name="fecha" value="{{ arreglo[3] }}" required><br>
+
+        <label>Descripción:</label>
+        <textarea name="descripcion" required>{{ arreglo[4] }}</textarea><br>
+
+        <label>Costo:</label>
+        <input type="number" step="0.01" name="costo" value="{{ arreglo[5] }}" required><br>
+
+        <button type="submit">Actualizar</button>
+    </form>
+</div>
+{% endblock %}

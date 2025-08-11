@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+    <h2>Mecánicos</h2>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div style="color: red;">
+          {% for message in messages %}
+            <p>{{ message }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Especialidad</th>
+                <th>Teléfono</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for m in mecanicos %}
+            <tr>
+                <td>{{ m[0] }}</td>
+                <td>{{ m[1] }}</td>
+                <td>{{ m[2] }}</td>
+                <td>{{ m[3] }}</td>
+                <td>
+                    <a href="/editar_mecanico/{{ m[0] }}">Editar</a> |
+                    <a href="/eliminar_mecanico/{{ m[0] }}" onclick="return confirm('¿Eliminar este mecánico?')">Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h3>Agregar Mecánico</h3>
+    <form action="/agregar_mecanico" method="POST">
+        <label>Nombre:</label>
+        <input type="text" name="nombre" required><br>
+
+        <label>Especialidad:</label>
+        <input type="text" name="especialidad" required><br>
+
+        <label>Teléfono:</label>
+        <input type="text" name="telefono" required><br>
+
+        <button type="submit">Guardar</button>
+    </form>
+</div>
+{% endblock %}
